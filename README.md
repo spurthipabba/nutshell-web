@@ -33,12 +33,8 @@
 ---
 
 ## Screenshots
-
-> Save screenshots of your live app inside a `screenshots/` folder at the repository root (`home.png`, `summary.png`, `study-notes.png`) so they render here.
-
-| Home & Animated Intro | Summary Output | Study Notes & Export |
-| --- | --- | --- |
-| ![Nutshell Home](screenshots/home.png) | ![Summary Result](screenshots/summary.png) | ![Study Notes](screenshots/study-notes.png) |
+<img width="1535" height="700" alt="image" src="https://github.com/user-attachments/assets/1ddcb2b1-ed3c-477b-a60c-7794dfdf3931" />
+<img width="1476" height="717" alt="image" src="https://github.com/user-attachments/assets/fe3629b3-32f1-4532-8ed8-d3b030d47a03" />
 
 ---
 
