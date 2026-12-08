@@ -14,7 +14,10 @@ app.use((req, res, next) => {
 })
 
 app.set('trust proxy', 1)
-app.use(cors({ origin: process.env.ALLOWED_ORIGIN || true }))
+const allowedOrigins = process.env.ALLOWED_ORIGIN
+  ? process.env.ALLOWED_ORIGIN.split(',').map((o) => o.trim().replace(/\/+$/, '')).filter(Boolean)
+  : null
+app.use(cors({ origin: allowedOrigins?.length ? allowedOrigins : true }))
 app.use(express.json({ limit: '1mb' }))
 
 app.use(
@@ -48,7 +51,7 @@ function youtubeUrl(raw) {
   }
 }
 
-app.get('/api/health', (req, res) => {
+app.get(['/', '/api/health'], (req, res) => {
   res.json({ ok: true, message: 'Nutshell server is running' })
 })
 
@@ -95,5 +98,9 @@ app.post('/api/summarize', async (req, res) => {
   }
 })
 
-const PORT = process.env.PORT || 5000
-app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`))
+if (!process.env.VERCEL) {
+  const PORT = process.env.PORT || 5000
+  app.listen(PORT, () => console.log(`Server running on http://localhost:${PORT}`))
+}
+
+export default app

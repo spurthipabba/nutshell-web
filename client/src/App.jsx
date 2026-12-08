@@ -4,7 +4,7 @@ import { TypeAnimation } from 'react-type-animation'
 import ReactMarkdown from 'react-markdown'
 import remarkGfm from 'remark-gfm'
 
-const API = import.meta.env.VITE_API_URL || 'http://localhost:5000'
+const API = (import.meta.env.VITE_API_URL || 'http://localhost:5000').replace(/\/+$/, '')
 
 const MODES = [
   { id: 'summary', label: 'Summary', hint: 'A quick TL;DR with the key points. Fastest.' },
