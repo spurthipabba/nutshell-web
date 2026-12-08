@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  background: #fffcf5;
+  color: #1e1b4b;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+}
+
+@keyframes gradient-pan {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+.animate-gradient-pan {
+  background-size: 200% 200%;
+  animation: gradient-pan 6s ease infinite;
+}
+
+/* PDF / print: only the result is shown, in black on white */
+@media print {
+  @page {
+    margin: 14mm;
+  }
+  html,
+  body {
+    background: #fff !important;
+    color: #0f172a !important;
+  }
+  #print-area,
+  #print-area * {
+    color: #0f172a !important;
+    background: transparent !important;
+    border-color: #cbd5e1 !important;
+    box-shadow: none !important;
+    text-shadow: none !important;
+    backdrop-filter: none !important;
+  }
+  #print-area {
+    border: 0 !important;
+    padding: 0 !important;
+    max-width: 100% !important;
+  }
+  #print-area h1,
+  #print-area h2,
+  #print-area h3 {
+    color: #0f172a !important;
+  }
+  #print-area pre {
+    background: #f1f5f9 !important;
+    white-space: pre-wrap;
+    word-break: break-word;
+  }
+  #print-area th {
+    background: #f8fafc !important;
+  }
+  #print-area pre,
+  #print-area table,
+  #print-area tr,
+  #print-area li {
+    break-inside: avoid;
+  }
+  #print-area h2,
+  #print-area h3 {
+    break-after: avoid;
+  }
+}

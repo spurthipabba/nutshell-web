@@ -1,0 +1,11 @@
+Model Information:
+* title:	Walnut
+* source:	https://sketchfab.com/3d-models/walnut-8c7296a58c654a55bd6b80277f303e82
+* author:	Thomas Flynn (https://sketchfab.com/nebulousflynn)
+
+Model License:
+* license type:	CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
+* requirements:	Author must be credited. No commercial use. Modified versions must have the same license.
+
+If you use this 3D model in your project be sure to copy paste this credit wherever you share it:
+This work is based on "Walnut" (https://sketchfab.com/3d-models/walnut-8c7296a58c654a55bd6b80277f303e82) by Thomas Flynn (https://sketchfab.com/nebulousflynn) licensed under CC-BY-NC-SA-4.0 (http://creativecommons.org/licenses/by-nc-sa/4.0/)
