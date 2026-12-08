@@ -153,8 +153,14 @@ Open `http://localhost:5173/` in your browser.
 - Flashcard and quiz generation from study notes
 
 ---
-
 ## Author
 
-- **GitHub**: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
-- **Live App**: [nutshell-web.vercel.app](https://nutshell-web.vercel.app/)
+**Spurthi Pabba**
+
+- **GitHub:** [@spurthipabba](https://github.com/spurthipabba)
+- **Repository:** [Nutshell](https://github.com/spurthipabba/nutshell-web)
+- **Live App:** [nutshell-web.vercel.app](https://nutshell-web.vercel.app/)
+
+---
+
+*Built with curiosity and AI.*
