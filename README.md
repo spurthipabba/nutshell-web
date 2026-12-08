@@ -2,6 +2,8 @@
 
 **Any page, YouTube video, or pasted text — summarized in a nutshell.**
 
+🌐 **Live Demo:** [nutshell-web.vercel.app](https://nutshell-web.vercel.app/)
+
 ---
 
 ## About the Project
@@ -32,7 +34,7 @@
 
 ## Screenshots
 
-> Take screenshots of your running app at `http://localhost:5173/`, save them inside a `screenshots/` folder at the repo root, and commit them so they render here.
+> Save screenshots of your live app inside a `screenshots/` folder at the repository root (`home.png`, `summary.png`, `study-notes.png`) so they render here.
 
 | Home & Animated Intro | Summary Output | Study Notes & Export |
 | --- | --- | --- |
@@ -46,7 +48,7 @@
 - **Backend**: Node.js (ESM), Express 5, `cors`, `express-rate-limit`, `@mozilla/readability`, `jsdom`
 - **AI**: Google Gemini API (`generateContent`)
 - **Database / Storage**: None (in-memory `Map` cache with 1-hour expiration on the server)
-- **Tools**: Oxlint, npm, Git & GitHub
+- **Deployment & Tools**: Vercel (Frontend & Serverless Backend), Oxlint, npm, Git & GitHub
 
 ---
 
@@ -69,6 +71,9 @@ nutshell/
 └── server/
     ├── .gitignore
     ├── package.json
+    ├── vercel.json          # Vercel serverless routing & maxDuration config
+    ├── api/
+    │   └── index.js         # Vercel serverless Express entrypoint
     ├── server.js            # Express server, CORS, rate limiting, caching & /api/summarize
     ├── parser.js            # Fetch + JSDOM + Mozilla Readability article extractor
     └── ai.js                # Gemini API integration, prompts & 9-section study notes builder
@@ -79,7 +84,7 @@ nutshell/
 ## Installation and Setup
 
 ### Prerequisites
-- **Node.js v20.6+** (required for `node --env-file=.env` in `server/package.json`)
+- **Node.js v20.19+** (or v22+)
 - A **Google Gemini API key** from [Google AI Studio](https://aistudio.google.com/)
 
 ### 1. Clone the repository
@@ -94,7 +99,7 @@ cd server
 npm install
 ```
 
-Create a `.env` file inside `server/` (`server/.env`) with your Gemini API key:
+Create `server/.env` with your Gemini API key:
 ```env
 GEMINI_API_KEY=your_gemini_api_key_here
 PORT=5000
@@ -121,10 +126,10 @@ Open `http://localhost:5173/` in your browser.
 | --- | --- | --- | --- | --- |
 | `server/.env` | `GEMINI_API_KEY` | Yes | — | Google Gemini API key |
 | `server/.env` | `PORT` | No | `5000` | Express server port |
-| `server/.env` | `ALLOWED_ORIGIN` | No | `*` (`true`) | Allowed CORS origin for production |
+| `server/.env` | `ALLOWED_ORIGIN` | No | `*` (`true`) | Allowed CORS origin(s) for production |
 | `server/.env` | `GEMINI_MODEL` | No | `gemini-3.5-flash-lite` | Primary Gemini model |
 | `server/.env` | `GEMINI_FALLBACK_MODEL` | No | `gemini-3.5-flash` | Fallback model if primary is busy/unavailable |
-| `client/.env` | `VITE_API_URL` | No | `http://localhost:5000` | Backend base URL for production builds |
+| `client/.env` | `VITE_API_URL` | No | `http://localhost:5000` | Deployed backend base URL |
 
 ---
 
@@ -156,3 +161,4 @@ Open `http://localhost:5173/` in your browser.
 ## Author
 
 - **GitHub**: [@YOUR_USERNAME](https://github.com/YOUR_USERNAME)
+- **Live App**: [nutshell-web.vercel.app](https://nutshell-web.vercel.app/)
